@@ -1,0 +1,62 @@
+\documentclass[border=5mm]{standalone}
+\usepackage{neurallayer}
+\usepackage{tikz}
+
+\begin{document}
+\begin{tikzpicture}[x=1.5cm, y=1.2cm, >=stealth]
+
+% Input Layer
+\newcommand{\inputnum}{45}
+\foreach \i in {1,...,\inputnum}{
+    \node[circle, draw, minimum size=0.75cm] (input-\i) at (0, -\i/2) {};
+}
+\node[above] at (0, 0) {Input Layer (\inputnum features)};
+
+% Hidden Layer 1
+\newcommand{\hiddennum}{12} % Draw 12 to represent 128
+\foreach \i in {1,...,\hiddennum}{
+    \node[circle, draw, minimum size=0.75cm, fill=blue!20] (hidden1-\i) at (2, -\i) {};
+}
+\node[above] at (2, 0) {Hidden Layer 1 (128 units)};
+
+% Hidden Layer 2
+\newcommand{\hiddennumB}{8} % Draw 8 to represent 64
+\foreach \i in {1,...,\hiddennumB}{
+    \node[circle, draw, minimum size=0.75cm, fill=green!20] (hidden2-\i) at (4, -\i*1.2 + 0.5) {};
+}
+\node[above] at (4, 0) {Hidden Layer 2 (64 units)};
+
+% Output Layer
+\foreach \i in {1,...,5}{
+    \node[circle, draw, minimum size=0.75cm, fill=red!20] (output-\i) at (6, -\i*1.5 + 3) {};
+}
+\node[above] at (6, 0) {Output Layer (5 classes)};
+
+% Connections Input -> Hidden1
+\foreach \i in {1,...,\inputnum}{
+    \foreach \j in {1,...,\hiddennum}{
+        \draw[->, opacity=0.1] (input-\i) -- (hidden1-\j);
+    }
+}
+
+% Connections Hidden1 -> Hidden2
+\foreach \i in {1,...,\hiddennum}{
+    \foreach \j in {1,...,\hiddennumB}{
+        \draw[->, opacity=0.2] (hidden1-\i) -- (hidden2-\j);
+    }
+}
+
+% Connections Hidden2 -> Output
+\foreach \i in {1,...,\hiddennumB}{
+    \foreach \j in {1,...,5}{
+        \draw[->, opacity=0.5] (hidden2-\i) -- (output-\j);
+    }
+}
+
+% Activation Labels
+\node[align=center, right] at (2.5, -7) {ReLU};
+\node[align=center, right] at (4.5, -7) {ReLU};
+\node[align=center, right] at (6.5, -7) {Softmax};
+
+\end{tikzpicture}
+\end{document}
